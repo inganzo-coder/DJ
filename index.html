@@ -1,0 +1,1185 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Orni - In My Room, We Soar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F5F1E8;
+            --sand: #E8DDD4;
+            --navy: #1B3A5C;
+            --dark-navy: #0F2A45;
+            --gold: #D4A574;
+            --bright-gold: #E6B84A;
+            --lavender: #B8A9D9;
+            --blush: #F4C2A1;
+            --sky: #A8DADC;
+            --white: #FFFFFF;
+            --midnight: #1B3A5C;
+            --violet: #4A4E69;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--midnight);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.1;
+        }
+
+        .floating-note {
+            font-size: 2rem;
+            color: var(--gold);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-bird {
+            width: 40px;
+            height: 40px;
+            background: var(--lavender);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: soar 12s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes soar {
+            0% { transform: translateX(-100px) translateY(50vh); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(20vh); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-svg {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--midnight);
+            background: linear-gradient(45deg, var(--gold), var(--lavender), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .logo-text .orni {
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--midnight);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, var(--gold), var(--lavender));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, 
+                var(--cream) 0%, 
+                var(--sand) 30%, 
+                var(--gold) 70%, 
+                var(--navy) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/IMG_5558.jpg') repeat;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--white), var(--bright-gold), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(230, 184, 74, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(230, 184, 74, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--cream);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--bright-gold), var(--gold));
+            color: var(--navy);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.5s forwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 184, 74, 0.4);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--navy);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--bright-gold), var(--gold));
+            border-radius: 2px;
+        }
+
+        /* About Section with Background Image */
+        .about {
+            background: linear-gradient(rgba(27, 58, 92, 0.85), rgba(15, 42, 69, 0.85)), 
+                        url('images/IMG_5558.jpg');
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            margin: 2rem auto;
+            box-shadow: 0 20px 60px rgba(27, 58, 92, 0.3);
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 184, 74, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .faith-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--bright-gold);
+            margin: 2rem 0;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .faith-quote::before,
+        .faith-quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        /* Music Streaming Platform */
+        .music-platform {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-platform::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 184, 74, 0.1) 0%, transparent 70%);
+            animation: rotate 25s linear infinite;
+        }
+
+        .platform-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .platform-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .platform-subtitle {
+            color: var(--gold);
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Playlist Grid */
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .playlist-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(230, 184, 74, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(230, 184, 74, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(230, 184, 74, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(230, 184, 74, 0.2);
+            border-color: var(--bright-gold);
+        }
+
+        .playlist-card:hover::before {
+            left: 100%;
+        }
+
+        .playlist-cover {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, var(--bright-gold), var(--gold), var(--navy));
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .playlist-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.3)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.2)"/><circle cx="60" cy="80" r="1" fill="rgba(255,255,255,0.4)"/></svg>') repeat;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        .playlist-icon {
+            font-size: 3rem;
+            color: var(--white);
+            z-index: 1;
+            position: relative;
+        }
+
+        .play-button {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .playlist-card:hover .play-button {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .play-icon {
+            color: var(--navy);
+            font-size: 1.2rem;
+            margin-left: 3px;
+        }
+
+        .playlist-description {
+            color: var(--gold);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .playlist-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .playlist-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .playlist-tracks {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Streaming Platform Links */
+        .streaming-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .streaming-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(230, 184, 74, 0.3);
+            border-radius: 25px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .streaming-link:hover {
+            background: rgba(230, 184, 74, 0.2);
+            border-color: var(--bright-gold);
+            transform: translateY(-2px);
+        }
+
+        .streaming-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Music Journey Cards */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .music-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(26, 27, 58, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, var(--gold), var(--lavender));
+        }
+
+        .music-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(26, 27, 58, 0.2);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--gold), var(--bright-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--navy);
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .card-text {
+            color: var(--dark-navy);
+            text-align: center;
+            line-height: 1.6;
+        }font-size: 1.5rem;
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .card-text {
+            color: var(--violet);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-title {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--bright-gold), var(--gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(230, 184, 74, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .logo-svg {
+                height: 30px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 4rem 1rem;
+            }
+            
+            .about {
+                padding: 2rem 1.5rem;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element floating-note" style="top: 20%; left: 10%;">♪</div>
+    <div class="floating-element floating-note" style="top: 60%; right: 15%;">♫</div>
+    <div class="floating-element floating-note" style="top: 80%; left: 20%;">♪</div>
+    <div class="floating-element floating-bird" style="top: 40%;"></div>
+    <div class="floating-element floating-bird" style="top: 70%; animation-delay: -6s;"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <!-- New Logo Integration -->
+                <svg class="logo-svg" viewBox="0 0 400 120" xmlns="images/IMG_5558.jpg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#1B3A5C;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0F2A45;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#E6B84A;stop-opacity:1" />
+                            <stop offset="70%" style="stop-color:#D4A574;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#B8956A;stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+                    
+                    <!-- Background Rectangle -->
+                    <rect x="20" y="20" width="360" height="80" rx="8" ry="8" fill="url(#logoGradient)"/>
+                    
+                    <!-- Sun/Light Rays -->
+                    <g transform="translate(200, 60)">
+                        <!-- Rays -->
+                        <g stroke="#E6B84A" stroke-width="3" opacity="0.8">
+                            <line x1="-25" y1="-25" x2="-15" y2="-15">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="0" y1="-30" x2="0" y2="-18">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+                            </line>
+                            <line x1="25" y1="-25" x2="15" y2="-15">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+                            </line>
+                            <line x1="30" y1="0" x2="18" y2="0">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="0.9s"/>
+                            </line>
+                            <line x1="25" y1="25" x2="15" y2="15">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+                            </line>
+                            <line x1="0" y1="30" x2="0" y2="18">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+                            </line>
+                            <line x1="-25" y1="25" x2="-15" y2="15">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="1.8s"/>
+                            </line>
+                            <line x1="-30" y1="0" x2="-18" y2="0">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="2.1s"/>
+                            </line>
+                        </g>
+                        
+                        <!-- Vinyl Record -->
+                        <circle cx="0" cy="0" r="20" fill="url(#sunGradient)" stroke="#1B3A5C" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="15" fill="none" stroke="#1B3A5C" stroke-width="1" opacity="0.6"/>
+                        <circle cx="0" cy="0" r="10" fill="none" stroke="#1B3A5C" stroke-width="1" opacity="0.4"/>
+                        <circle cx="0" cy="0" r="3" fill="#1B3A5C"/>
+                        
+                        <!-- Spinning animation -->
+                        <animateTransform attributeName="transform" 
+                                          type="rotate" 
+                                          values="0 200 60;360 200 60" 
+                                          dur="8s" 
+                                          repeatCount="indefinite"/>
+                    </g>
+                    
+                    <!-- DJ Text -->
+                    <text x="40" y="50" 
+                          font-family="Arial, Helvetica, sans-serif" 
+                          font-size="32" 
+                          font-weight="900" 
+                          fill="#E6B84A"
+                          letter-spacing="2px">DJ</text>
+                    
+                    <!-- Orni Text -->
+                    <text x="280" y="50" 
+                          font-family="Arial, Helvetica, sans-serif" 
+                          font-size="32" 
+                          font-weight="900" 
+                          fill="#E6B84A"
+                          letter-spacing="4px">orni</text>
+                    
+                    <!-- Tagline -->
+                    <text x="40" y="85" 
+                          font-family="Arial, Helvetica, sans-serif" 
+                          font-size="10" 
+                          font-weight="400" 
+                          fill="#D4A574"
+                          font-style="italic"
+                          letter-spacing="1px">"Serene vibes, limitless light."</text>
+                </svg>
+            </div>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+           
+            <div class="mobile-nav">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#music">Music</a></li>
+                    <li><a href="#contact">Connect</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">DJ Orni</h1>
+            <p class="hero-subtitle">Curating Intimate Sonic Journeys</p>
+            <p class="hero-tagline">"In My Room, We Soar"</p>
+            <a href="#about" class="cta-button">Enter My Sanctuary</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="about fade-in">
+            <div class="about-content">
+                <h2 class="section-title">Sacred Space</h2>
+                <p class="about-text">
+                    Welcome to my sanctuary. Here in my room, music becomes more than sound—it becomes a journey of faith, love, and limitless light. Each beat I curate is anchored in God's love, designed to lift spirits and carry souls higher.
+                </p>
+                <div class="faith-quote">
+                    Anchored in faith. Rising higher.
+                </div>
+                <p class="about-text">
+                    From this intimate space, I share serenity and good vibes, inviting you to escape the ordinary and soar into something beautiful. Every mix is a prayer, every drop a moment of grace.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music" class="section">
+        <h2 class="section-title fade-in">The Journey</h2>
+        
+        <!-- Music Streaming Platform -->
+        <div class="music-platform fade-in">
+            <div class="platform-header">
+                <h3 class="platform-title">Sacred Playlists</h3>
+                <p class="platform-subtitle">Curated sonic journeys from my sanctuary</p>
+            </div>
+            
+            <div class="playlist-grid">
+                <!-- Playlist 1 -->
+                <div class="playlist-card">
+                    <div class="playlist-cover">
+                        <div class="playlist-icon">🌅</div>
+                        <div class="play-button">
+                            <div class="play-icon">▶</div>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Morning Grace</h4>
+                        <p class="playlist-description">Gentle sunrise melodies to start your day with divine intention and peaceful energy.</p>
+                        <div class="playlist-stats">
+                            <div class="playlist-tracks">
+                                <span>♫</span>
+                                <span>12 tracks</span>
+                            </div>
+                            <div class="playlist-duration">
+                                <span>⏱</span>
+                                <span>45 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Playlist 2 -->
+                <div class="playlist-card">
+                    <div class="playlist-cover">
+                        <div class="playlist-icon">✨</div>
+                        <div class="play-button">
+                            <div class="play-icon">▶</div>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Soaring Heights</h4>
+                        <p class="playlist-description">Uplifting progressive beats that carry your spirit beyond earthly bounds into pure euphoria.</p>
+                        <div class="playlist-stats">
+                            <div class="playlist-tracks">
+                                <span>♫</span>
+                                <span>18 tracks</span>
+                            </div>
+                            <div class="playlist-duration">
+                                <span>⏱</span>
+                                <span>72 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Playlist 3 -->
+                <div class="playlist-card">
+                    <div class="playlist-cover">
+                        <div class="playlist-icon">🌙</div>
+                        <div class="play-button">
+                            <div class="play-icon">▶</div>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Midnight Serenity</h4>
+                        <p class="playlist-description">Deep ambient soundscapes for late-night reflection and spiritual communion.</p>
+                        <div class="playlist-stats">
+                            <div class="playlist-tracks">
+                                <span>♫</span>
+                                <span>15 tracks</span>
+                            </div>
+                            <div class="playlist-duration">
+                                <span>⏱</span>
+                                <span>68 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Playlist 4 -->
+                <div class="playlist-card">
+                    <div class="playlist-cover">
+                        <div class="playlist-icon">🕊️</div>
+                        <div class="play-button">
+                            <div class="play-icon">▶</div>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Divine Flow</h4>
+                        <p class="playlist-description">A complete spiritual journey through rhythm, harmony, and transcendent electronic fusion.</p>
+                        <div class="playlist-stats">
+                            <div class="playlist-tracks">
+                                <span>♫</span>
+                                <span>24 tracks</span>
+                            </div>
+                            <div class="playlist-duration">
+                                <span>⏱</span>
+                                <span>95 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Streaming Platform Links -->
+            <div class="streaming-links">
+                <a href="#" class="streaming-link">
+                    <span class="streaming-icon">🎵</span>
+                    <span>Spotify</span>
+                </a>
+                <a href="#" class="streaming-link">
+                    <span class="streaming-icon">🎧</span>
+                    <span>Audiomack</span>
+                </a>
+                <a href="#" class="streaming-link">
+                    <span class="streaming-icon">🎶</span>
+                    <span>SoundCloud</span>
+                </a>
+                <a href="#" class="streaming-link">
+                    <span class="streaming-icon">🎼</span>
+                    <span>Apple Music</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Music Journey Cards -->
+        <div class="music-grid">
+            <div class="music-card fade-in">
+                <div class="card-icon">🕊️</div>
+                <h3 class="card-title">Serene Beginnings</h3>
+                <p class="card-text">Every journey starts in stillness. Soft melodies and gentle rhythms create a foundation of peace, preparing hearts for the ascent ahead.</p>
+            </div>
+            <div class="music-card fade-in">
+                <div class="card-icon">✨</div>
+                <h3 class="card-title">Soaring Heights</h3>
+                <p class="card-text">As the music builds, so do our spirits. Progressive beats and uplifting harmonies carry listeners beyond the earthly, into realms of pure light and joy.</p>
+            </div>
+            <div class="music-card fade-in">
+                <div class="card-icon">🌙</div>
+                <h3 class="card-title">Sacred Return</h3>
+                <p class="card-text">Every journey must come full circle. Gentle landings in ambient soundscapes bring us home, transformed by the experience of musical transcendence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <h2 class="contact-title fade-in">Connect & Soar</h2>
+        <p class="fade-in" style="font-size: 1.2rem; margin: 2rem auto; max-width: 600px;">
+            Ready to escape and find your higher self? Let's journey together through music born from love and shared from the heart.
+        </p>
+        <div class="social-links fade-in">
+            <a href="#" class="social-link">📧</a>
+            <a href="#" class="social-link">🎵</a>
+            <a href="#" class="social-link">📱</a>
+            <a href="#" class="social-link">🌐</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 DJ Orni. Music born from love, shared from home. ✨</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(250, 247, 242, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(26, 27, 58, 0.1)';
+            } else {
+                header.style.background = 'rgba(250, 247, 242, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Add more floating elements dynamically
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-element floating-note';
+            element.textContent = ['♪', '♫', '♬', '✨'][Math.floor(Math.random() * 4)];
+            element.style.left = Math.random() * 100 + '%';
+            element.style.top = Math.random() * 100 + '%';
+            element.style.animationDelay = Math.random() * 8 + 's';
+            element.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            document.body.appendChild(element);
+
+            setTimeout(() => {
+                element.remove();
+            }, 8000);
+        }
+
+        // Create new floating elements periodically
+        setInterval(createFloatingElement, 3000);
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileNav = document.querySelector('.mobile-nav');
+        
+        mobileMenu.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Playlist card interactions
+        document.querySelectorAll('.playlist-card').forEach(card => {
+            const playButton = card.querySelector('.play-button');
+            const playIcon = card.querySelector('.play-icon');
+            
+            playButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Toggle play state
+                if (playIcon.textContent === '▶') {
+                    playIcon.textContent = '⏸';
+                    playButton.style.background = 'var(--gold)';
+                    
+                    // Reset other cards
+                    document.querySelectorAll('.play-icon').forEach(icon => {
+                        if (icon !== playIcon) {
+                            icon.textContent = '▶';
+                            icon.parentElement.style.background = 'var(--white)';
+                        }
+                    });
+                } else {
+                    playIcon.textContent = '▶';
+                    playButton.style.background = 'var(--white)';
+                }
+                
+                // Add ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(212, 175, 55, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = '50%';
+                ripple.style.top = '50%';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.marginLeft = '-10px';
+                ripple.style.marginTop = '-10px';
+                
+                playButton.style.position = 'relative';
+                playButton.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add ripple animation to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
